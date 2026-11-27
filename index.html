@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PacPac Launcher — Télécharger pour Windows</title>
+  <meta name="description" content="PacPac Launcher : launcher Windows indépendant pour PacPac Build. Profils de réglages, manettes, préparation des shaders, historique des sessions.">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="theme-color" content="#0e0b14">
+  <meta property="og:title" content="PacPac Launcher">
+  <meta property="og:description" content="Launcher Windows indépendant pour PacPac Build.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Applique la langue mémorisée avant le premier rendu pour éviter un clignotement.
+    try { if (localStorage.getItem('pacpac-lang') === 'en') document.documentElement.lang = 'en'; } catch (e) {}
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="PacPac Launcher">
+        <img class="brand-icon" src="assets/img/icone.webp" alt="" width="36" height="36">
+        <span>PacPac Launcher</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale" data-i18n-aria="navLabel">
+        <a href="#fonctions" data-i18n="navFeatures">Fonctions</a>
+        <a href="#installation" data-i18n="navInstall">Installation</a>
+        <a href="#configuration" data-i18n="navSpecs">Configuration</a>
+      </nav>
+      <button type="button" class="lang-toggle" id="lang-toggle" lang="en">English</button>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <!-- Hero : nom, téléchargement, grande capture -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow" data-i18n="eyebrow">Launcher Windows pour PacPac Build</p>
+          <h1 id="hero-title">PacPac Launcher</h1>
+          <p class="lead" data-i18n="lead">Installez, réglez et lancez PacPac Build depuis une seule application : profils de réglages, manettes, shaders préparés et suivi de vos sessions.</p>
+
+          <div class="download" id="download" aria-live="polite" aria-busy="true">
+            <!-- Rempli par main.js selon l'état de la release -->
+            <p class="dl-status" data-i18n="dlLoading">Recherche de la dernière version…</p>
+            <noscript>
+              <p class="dl-status">Activez JavaScript pour afficher le téléchargement.</p>
+            </noscript>
+          </div>
+        </div>
+
+        <figure class="hero-shot">
+          <div class="shot-frame">
+            <img id="hero-capture" src="assets/img/captures/launcher-accueil.webp" width="1693" height="1014"
+                 alt="Capture d'écran de l'accueil de PacPac Launcher" data-i18n-alt="shotAlt"
+                 fetchpriority="high" decoding="async">
+            <div class="shot-placeholder" aria-hidden="true">
+              <span class="ph-bar"></span><span class="ph-side"></span><span class="ph-main"></span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Fonctions -->
+    <section id="fonctions" class="section" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title" data-i18n="featuresTitle">Ce que fait le launcher</h2>
+        <ul class="cards">
+          <li class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+            <h3 data-i18n="f1t">Profils de réglages</h3>
+            <p data-i18n="f1d">Choisissez un profil prêt à l'emploi, comme Series S à 540p interne, ou adaptez-le à votre machine.</p>
+          </li>
+          <li class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v2a3 3 0 0 1-5.4 1.8L14 14h-4l-1.6 1.8A3 3 0 0 1 3 14v-2a4 4 0 0 1 4-4z"/><path d="M8 11v2M7 12h2"/><circle cx="16" cy="11.5" r=".6"/><circle cx="17.5" cy="13" r=".6"/></svg>
+            <h3 data-i18n="f2t">Toutes les manettes</h3>
+            <p data-i18n="f2d">Xbox, PlayStation, Switch Pro et manettes génériques, en USB ou Bluetooth : elles sont détectées automatiquement.</p>
+          </li>
+          <li class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>
+            <h3 data-i18n="f3t">Shaders préparés au premier lancement</h3>
+            <p data-i18n="f3d">Le launcher prépare les shaders une fois, au premier lancement, pour limiter les saccades ensuite.</p>
+          </li>
+          <li class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
+            <h3 data-i18n="f4t">Sessions et temps de jeu</h3>
+            <p data-i18n="f4d">Retrouvez l'historique de vos sessions et votre temps de jeu total.</p>
+          </li>
+        </ul>
+
+        <div class="showcase">
+          <div class="showcase-text">
+            <h3 data-i18n="padsTitle">Branchez, c'est reconnu</h3>
+            <p data-i18n="padsLead">L'onglet Manettes affiche chaque manette connectée, ses sticks, ses gâchettes et ses boutons en direct, avec un test de vibration.</p>
+            <ul class="pad-list">
+              <li>Xbox One / Series</li>
+              <li>PlayStation DualSense / DualShock 4</li>
+              <li>Nintendo Switch Pro</li>
+              <li data-i18n="padsGeneric">Manettes génériques USB et Bluetooth</li>
+            </ul>
+          </div>
+          <figure class="showcase-shot">
+            <img src="assets/img/captures/launcher-manettes.webp" width="1682" height="1015" loading="lazy" decoding="async"
+                 alt="Onglet Manettes de PacPac Launcher avec une DualSense et une manette Switch Pro connectées" data-i18n-alt="padsAlt">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Première installation -->
+    <section id="installation" class="section section-alt" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title" data-i18n="installTitle">Première installation</h2>
+        <ol class="steps">
+          <li>
+            <h3 data-i18n="s1t">Téléchargez et ouvrez le MSI</h3>
+            <p data-i18n="s1d">Le bouton de téléchargement fournit PacPac-Setup-x64.msi, l'installateur du launcher. Ouvrez-le et suivez l'assistant Windows.</p>
+          </li>
+          <li>
+            <h3 data-i18n="s2t">Lisez l'accueil et choisissez votre langue</h3>
+            <p data-i18n="s2d">Au premier démarrage, le launcher présente ses fonctions et vous laisse choisir entre le français et l'anglais.</p>
+          </li>
+          <li>
+            <h3 data-i18n="s3t">Suivez l'onglet Installation</h3>
+            <p data-i18n="s3d">L'onglet Installation vous guide étape par étape jusqu'au premier lancement.</p>
+          </li>
+        </ol>
+        <p class="callout">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span data-i18n="videoNote">Un tutoriel vidéo est intégré au launcher, avec lecture en plein écran et réglage du volume.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Configuration conseillée -->
+    <section id="configuration" class="section" aria-labelledby="specs-title">
+      <div class="wrap">
+        <h2 id="specs-title" data-i18n="specsTitle">Votre PC convient-il ?</h2>
+        <p class="section-lead" data-i18n="specsLead">Configuration conseillée pour le profil Series S à 540p interne.</p>
+
+        <div class="specs">
+          <dl class="spec-list">
+            <div><dt data-i18n="osT">Système</dt><dd data-i18n="osD">Windows 10 ou 11, 64 bits</dd></div>
+            <div><dt data-i18n="cpuT">Processeur</dt><dd>Core i5-12400F <span data-i18n="or">ou</span> Ryzen 5 5600</dd></div>
+            <div><dt data-i18n="ramT">Mémoire</dt><dd data-i18n="ramD">32 Go de RAM DDR4 ou DDR5</dd></div>
+            <div><dt data-i18n="gpuT">Carte graphique</dt><dd data-i18n="gpuD">8 Go de mémoire vidéo, Direct3D 12 niveau 12_0</dd></div>
+            <div><dt data-i18n="diskT">Stockage</dt><dd data-i18n="diskD">SSD avec 250 Go libres</dd></div>
+          </dl>
+          <aside class="tested">
+            <p class="tested-label" data-i18n="testedT">Carte testée</p>
+            <p class="tested-gpu">NVIDIA GeForce RTX 5060 Ti 8 Go</p>
+          </aside>
+        </div>
+        <p class="disclaimer" data-i18n="specsNote">Ces recommandations matérielles sont des estimations. Les performances dépendent de votre machine et de vos réglages ; aucun nombre d'images par seconde n'est garanti.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footerNote">PacPac Launcher est un projet indépendant, sans affiliation avec Rockstar Games.</p>
+    </div>
+  </footer>
+</body>
+</html>
